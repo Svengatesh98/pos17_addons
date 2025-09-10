@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="point_of_sale.ProductScreen" t-name="point_of_sale.ProductScreen" owl="1">
+        <t t-jspoint=".control-buttons">
+            <div class="control-button select_sale_type" t-ref="select-sale-type">
+                <!-- Sale type content will be dynamically updated -->
+            </div>
+        </t>
+    </t>
+</templates>

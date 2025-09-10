@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<templates id="template" xml:space="preserve">
+
+    <!-- Extend ProductCard template -->
+    <t t-name="ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <!-- Replace only the info icon container -->
+        <xpath expr="//div[@class='product-information-tag']" position="replace">
+            <div t-if="props.productInfo and !pos.config.pos_hide_product_info"
+                 class="product-information-tag"
+                 t-on-click.stop="props.onProductInfoClick">
+                <i class="product-information-tag-logo fa fa-info"
+                   role="img"
+                   aria-label="Product Information"
+                   title="Product Information"/>
+            </div>
+        </xpath>
+    </t>
+
+</templates>
+

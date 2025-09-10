@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+<!-- <t t-name="cd_pos_restaurant_customize.CreateButton" owl="1">
+    <div class="control-button" t-att-class="{ highlight: sale_order_type_id.value }" t-on-click="onClick">
+        <span class="select_sale_type" aria-label="Info" title="Info">
+            <t t-if="sale_order_type_id.value">
+                <t t-foreach="sale_type_list.value || []" t-as="st" t-key="st.id">
+                    <t t-if="st.id == sale_order_type_id.value">
+                        <div class="sale-type-image-name">
+                            <img t-att-src="'/web/image/sale.order.type/' + st.id + '/icon_image'" t-att-alt="st.name" class="sale-type-icon"/>
+                            <span class="sale-type-name">
+                                <t t-esc="st.name"/>
+                            </span>
+                        </div>
+                    </t>
+                </t>
+            </t>
+            <t t-else="">Select Sale Type</t>
+        </span>
+        <span t-if="!sale_order_type_id.value">Custom PopUp</span>
+    </div>
+</t> -->
+
+<t t-name="cd_pos_restaurant_customize.CreateButton">
+    <button class="control-button btn btn-primary rounded-0 fw-bolder" t-on-click="onClick">
+        <i t-att-class="state.selectedOrderTypeTable ? 'fa fa-cutlery me-1' : 'fa fa-shopping-bag me-1'" />
+        <span t-if="state.selectedOrderTypeName">
+            <t t-esc="state.selectedOrderTypeName"/>
+        </span>
+        <span t-if="!state.selectedOrderTypeName">Custom PopUp</span>
+    </button>
+</t>
+</templates> 

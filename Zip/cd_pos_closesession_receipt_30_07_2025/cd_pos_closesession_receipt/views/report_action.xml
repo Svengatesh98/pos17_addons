@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <!-- Paper Format -->
+    <record id="paperformat_print_screen" model="report.paperformat">
+      <field name="name">POS Session Report Paper</field>
+      <field name="default" eval="True"/>
+      <field name="format">custom</field>
+      <field name="page_height">180</field>
+      <field name="page_width">100</field>
+      <field name="orientation">Portrait</field>
+      <field name="margin_top">10.0</field>
+      <field name="margin_bottom">10.0</field>
+      <field name="margin_left">5.0</field>
+      <field name="margin_right">5.0</field>
+      <field name="header_line" eval="False"/>
+      <field name="header_spacing">5</field>
+      <field name="dpi">150</field>
+    </record>
+
+
+    <!-- <record id="paperformat_print_screen" model="report.paperformat">
+<field name="name">Custom Paper</field>
+<field name="default" eval="True"/>
+<field name="format">custom</field>
+<field name="page_height">180</field>
+<field name="page_width">80</field>
+<field name="orientation">Portrait</field>
+<field name="margin_top">10.00</field>
+<field name="margin_bottom">10.00</field>
+<field name="margin_left">5.00</field>
+<field name="margin_right">5.00</field>
+<field name="header_line" eval="False"/>
+<field name="header_spacing">5</field>
+<field name="dpi">150</field>
+</record> -->
+
+    <!-- Report Action -->
+    <record id="action_session_closing_report" model="ir.actions.report">
+      <field name="name">POS Session Closing Report</field>
+      <field name="model">pos.session</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">cd_pos_closesession_popup.report_session_closing_report</field>
+      <field name="report_file">cd_pos_closesession_popup.report_session_closing_report</field>
+      <field name="paperformat_id" ref="cd_pos_closesession_popup.paperformat_print_screen"/>
+      <field name="binding_model_id" ref="point_of_sale.model_pos_session"/>
+      <field name="binding_type">report</field>
+    </record>
+
+  </data>
+</odoo>

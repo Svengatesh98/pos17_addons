@@ -1,0 +1,6 @@
+body .pos-customer_facing_display  .pos-customer_products .pos_orderlines .pos_orderlines_list table tbody tr.sh_topping_product td {border-color: #2cb173 ;}
+body .pos-customer_facing_display  .pos-customer_products .pos_orderlines .pos_orderlines_list table tbody tr td {border-color:#714B67;}
+body .pos-customer_facing_display  .pos-customer_products .pos_orderlines .pos_orderlines_list table tbody tr.sh_topping_product td {font-size: 15px;}
+body .pos-customer_facing_display  .pos-customer_products .pos_orderlines .pos_orderlines_list table tbody tr td {font-size: 18px;}
+body .pos-customer_facing_display  .pos-customer_products .pos_orderlines .pos_orderlines_list table tbody tr.sh_topping_product td img{width: auto; height:40px;}
+body .pos-customer_facing_display  .pos-customer_products .pos_orderlines .pos_orderlines_list table tbody tr.selected_orderline{background: #714b6738;}

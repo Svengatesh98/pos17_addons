@@ -1,0 +1,7 @@
+
+@media print {
+    .receipt-colored-section {
+        background-color: #961c1c !important;
+        color: white !important;
+    }
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<t t-name="pos_modify.CrossProduct" owl="1">
+    <div class="popup popup-text popup-med combo-configurator-popup">
+        <main class="body">
+            <t t-foreach="state.groups" t-as="group" t-key="group.modifier_name" class="d-flex flex-column m-3 mb-4">
+            <header class="modal-header h2" t-esc="group.parent_product_name || 'No Parent Name'"/>
+                <h3 class="me-auto mb-3" t-esc="group.modifier_name"/>
+                <div class="d-flex flex-column m-3 mb-4">
+                    <div class="product-list d-grid gap-2" style="grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));">
+                        <div t-foreach="group.products" t-as="product" t-key="product.id" class="combo-line border rounded p-1 h-100 cursor-pointer transition-base" t-att-class="{ 'selected bg-primary text-white': product.selected }" t-on-click="() => this.toggleSelection(product.id)">
+                            <ProductCard name="product.name" productId="product.id" price="env.utils.formatCurrency(product.price)" imageUrl="product.image" />
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </main>
+        <footer class="footer footer-flex modal-footer">
+            <button class="btn btn-lg btn-secondary" t-on-click="cancel">Cancel</button>
+            <button class="btn btn-lg btn-primary" t-on-click="confirm">Add to Order</button>
+        </footer>
+    </div>
+</t>
+
+<!-- <templates id="template" xml:space="preserve">
+    <t t-name="pos_modify.CrossProduct" owl="1">
+        <div class="popup popup-text popup-med combo-configurator-popup">
+            <header class="modal-header h2" t-esc="props.product.display_name" />
+            <main class="body">
+                <div class="d-flex flex-column m-3 mb-4">
+                    <h3 class="me-auto mb-3" t-esc="modifier_name" />
+                    <div class="product-list d-grid gap-2" style="grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));">
+                        <div t-foreach="state.products" t-as="product" t-key="product.id" class="combo-line border rounded p-1 h-100 cursor-pointer transition-base" t-att-class="{ 'selected bg-primary text-white': product.selected }" t-on-click="() => this.toggleSelection(product.id)">
+
+                            <ProductCard name="product.display_name || product.name" productId="product.id" price="env.utils.formatCurrency(product.price)" imageUrl="product.image" />
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="footer footer-flex modal-footer">
+                <button class="btn btn-lg btn-primary" t-on-click="confirm">Add to Order</button>
+                <button class="btn btn-lg btn-secondary" t-on-click="cancel">Cancel</button>
+
+            </footer>
+        </div>
+    </t>
+</templates> -->
+

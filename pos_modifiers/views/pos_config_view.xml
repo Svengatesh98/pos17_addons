@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_res_config_settings_form_inherit_custom_modifiers" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.custom.modifiers</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_interface_section']" position="after">
+                <div class="row mt16 o_settings_container">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="modifier_product_always_separate_order_line"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="modifier_product_always_separate_order_line"/>
+                            <div class="text-muted">
+                Modifiers Product Always Separate Order Line?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+
+
+
+            <!-- <xpath expr="//div[@id='category_reference']" position="after">
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_left_pane">
+                        <field name="modifier_product_always_separate_order_line" />
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="modifier_product_always_separate_order_line" />
+                        <div class="text-muted">
+                            Modifiers Product Always Separate Order line?
+                        </div>
+                    </div>
+                </div>
+            </xpath> -->
+
+            <!-- <setting help="Start selling from a default product category">
+                                <field name="pos_start_category"/>
+                                <div class="content-group mt16" invisible="not pos_start_category">
+                                    <field name="pos_iface_start_categ_id" domain="[('id', 'in', pos_selectable_categ_ids)]"/>
+                                </div>
+                            </setting> -->
+
+            <!-- 
+            <xpath expr="//block[@id='pos_interface_section']" position="after">
+                <div class="row mt16 o_settings_container">
+                    <h2>
+                    Custom Locking Feature
+                    </h2>
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="is_custom_locked_by_password" readonly="False"/>
+                        </div>
+                        <div class="o_setting_right_pane" id="is_custom_lock_div">
+                            <span class="o_form_label">Apply Password Lock</span>
+                            <div class="text-muted">
+                                Password to Lock POS for Entry and Resume
+                            </div>
+                          
+                        </div>
+                         <div class="o_setting_right_pane">
+                            
+                            <field name="custom_locking_password" password="1" class="o_input o_custom_password_field"
+                                  invisible ='not is_custom_locked_by_password'/>
+                          
+                        </div>
+                    </div>
+                </div>
+            </xpath> -->
+        </field>
+    </record>
+</odoo>
+
+
+
+<!-- <?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_config_view_form_inh" model="ir.ui.view">
+        <field name="name">point of sale modifier product always separate order line</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='category_reference']" position="after">
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_left_pane">
+                        <field name="modifier_product_always_separate_order_line" />
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="modifier_product_always_separate_order_line" />
+                        <div class="text-muted">
+                            Modifiers Product Always Separate Order line?
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo> -->

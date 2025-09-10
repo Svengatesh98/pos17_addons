@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_session_closing_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Session: <t t-esc="doc.name"/>
+                        </h2>
+                        <h3>Session Total: <t t-esc="doc.order_ids.amount_total" t-options="{'widget': 'float', 'precision': 2}"/>
+                        </h3>
+
+                        <h4>Payment Methods:</h4>
+                        <t t-if="cash_counted_input">
+                            <strong>Cash Counted:</strong>
+                            <span t-esc="cash_counted_input"/>
+                        </t>
+
+                        <t t-if="notes">
+                            <strong>Notes:</strong>
+                            <span t-esc="notes"/>
+                        </t>
+
+                        <!-- <h3>Session Total: <t t-esc="doc.order_ids.payment_method_id"/></h3>
+                              <t t-foreach="report_data[doc_index].payment_methods" t-as="pm">
+                                    <tr>
+                                        <td><t t-esc="pm['name']"/></td>
+                                        <td><t t-esc="format_amount(pm['amount'], doc.currency_id)"/></td>
+                                    </tr>
+                                </t> -->
+                        <!-- <h3>Session Total: <t t-esc="docamount"/></h3> -->
+                        <!-- <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.statement_ids" t-as="statement">
+                                    <tr>
+                                        <td><t t-esc="statement.journal_id.name"/></td>
+                                        <td>
+                                            <t t-esc="statement.total_entry_encoding"/>
+                                            <t t-esc="statement.currency_id.symbol or statement.company_id.currency_id.symbol"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                  
+                        <h4>Payment Summary:</h4>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="report_data[doc_index].payment_methods" t-as="pm">
+                                    <tr>
+                                        <td><t t-esc="pm['name']"/></td>
+                                        <td><t t-esc="pm['amount']"/> <t t-esc="pm['currency']"/></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td><strong>Total</strong></td>
+                                    <td>
+                                        <strong>
+                                            <t t-esc="report_data[doc_index]['total']"/>
+                                            <t t-esc="doc.company_id.currency_id.symbol"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table> -->
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+<!-- <odoo>
+    <template id="report_session_closing_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        Your report content here
+                        <h2>Session: <t t-esc="doc.name"/></h2>
+                        <h2>Session: <t t-esc="doc.config_id.name"/></h2>
+                        <h5>session:<t t-esc="doc.order_ids.amount_total"/></h5>
+                        Access closing data using doc.get_closing_control_data()
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo> -->
+<!-- <odoo>
+  <data>
+    <template id="report_session_closing_report" name="POS Session Closing Report">
+      <t t-name="cd_pos_closesession_popup.report_session_closing_report">
+        <t t-call="web.html_container">
+          <t t-call="web.external_layout">
+           
+          </t>
+        </t>
+      </t>
+    </template>
+  </data>
+</odoo> -->

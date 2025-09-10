@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <!-- Paper Format -->
+    <record id="paperformat_print_screen" model="report.paperformat">
+      <field name="name">POS Session Report Paper</field>
+      <field name="default" eval="True"/>
+      <field name="format">custom</field>
+      <field name="page_height">180</field>
+      <field name="page_width">100</field>
+      <field name="orientation">Portrait</field>
+      <field name="margin_top">5.0</field>
+      <field name="margin_bottom">5.0</field>
+      <field name="margin_left">5.0</field>
+      <field name="margin_right">5.0</field>
+      <field name="header_line" eval="True"/>
+      <field name="header_spacing">25</field>
+      <field name="dpi">150</field>
+    </record>
+
+
+
+
+    <!-- Report Action -->
+    <record id="action_session_closing_report" model="ir.actions.report">
+      <field name="name">POS Session Closing Report</field>
+      <field name="model">pos.session</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">cd_pos_closesession_receipt.report_session_closing_report</field>
+      <field name="report_file">cd_pos_closesession_receipt.report_session_closing_report</field>
+      <field name="paperformat_id" ref="cd_pos_closesession_receipt.paperformat_print_screen"/>
+      <field name="binding_model_id" ref="point_of_sale.model_pos_session"/>
+      <field name="binding_type">report</field>
+    </record>
+
+
+
+
+
+
+  <template id="report_pos_summary">
+      <t t-call="web.html_container">
+          <t t-foreach="docs" t-as="doc">
+              <div class="page">
+                  <h3>POS Session Payment Summary - <t t-esc="doc.session"/></h3>
+                  <!-- <p>Date: <t t-esc="doc.date_time"/></p> -->
+                  <table class="table table-sm" style="width: 100%; border-collapse: collapse;">
+                      <thead>
+                          <tr>
+                              <th style="border: 1px solid black;">Payment Method</th>
+                              <th style="border: 1px solid black;">Amount</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <!-- <t t-foreach="doc.payment_summary" t-as="line">
+                              <tr>
+                                  <td style="border: 1px solid black;">
+                                      <t t-esc="line.name"/>
+                                  </td>
+                                  <td style="border: 1px solid black;">
+                                      <t t-esc="line.amount" t-options="{'widget': 'float', 'precision': 2}"/>
+                                  </td>
+                              </tr>
+                          </t> -->
+                      </tbody>
+                  </table>
+              </div>
+          </t>
+      </t>
+  </template>
+    <!-- report.xml -->
+
+    <!-- <report id="action_report_pos_session_payment_summary" model="pos.session" string="POS Session Payment Summary" report_type="qweb-pdf" name="your_module_name.report_pos_session_payment_summary" file="your_module_name.report_pos_session_payment_summary" print_report_name="'POS_Session_' + object.name" /> -->
+    <record id="action_report_pos_session_payment_summary" model="ir.actions.report">
+      <field name="name">POS Session Closing Report</field>
+      <field name="model">pos.session</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">cd_pos_closesession_receipt.report_pos_summary</field>
+      <field name="report_file">cd_pos_closesession_receipt.report_pos_summary</field>
+      <field name="paperformat_id" ref="cd_pos_closesession_receipt.paperformat_print_screen"/>
+      <field name="binding_model_id" ref="point_of_sale.model_pos_session"/>
+      <field name="binding_type">report</field>
+    </record>
+
+  </data>
+
+</odoo>

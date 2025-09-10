@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../odoo17"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../hhs_new"
+		},
+		{
+			"path": "../hhs_staging"
+		}
+	],
+	"settings": {}
+}

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_button.PartnerListScreen" t-inherit="point_of_sale.PartnerListScreen" t-inherit-mode="extension">
+        <xpath expr="//th[normalize-space(text())='Contact']" position="after">
+            <th class="py-2">Discount</th>
+            <th class="py-2">Discount Type</th>
+        </xpath>
+    </t>
+
+
+    <t t-name="pos_button.PartnerLine" t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension">
+        <xpath expr="//td[contains(@class, 'partner-line-email')]" position="after">
+            <td>
+                <t t-log="props.partner"/>
+                <div class="partner-line-sh_maximum_discount" t-if="props.partner.sh_maximum_discount">
+                    <t t-esc="props.partner.sh_maximum_discount" />
+                </div>
+            </td>
+            <td>
+                <div class="partner-line-sh_discount_types" t-if="props.partner.sh_discount_type">
+                    <t t-esc="props.partner.sh_discount_type" />
+                </div>
+            </td>
+        </xpath>
+    </t>
+
+    <t t-name='PartnerDetailsEdit' t-inherit='point_of_sale.PartnerDetailsEdit' t-inherit-mode="extension">
+        <xpath expr="//input[@id='vat']/ancestor::div[contains(@class, 'partner-detail')]" position="after">
+            <div class="partner-detail col d-flex align-items-center gap-2 mt-3">
+                <label class="form-label label mb-0" for="sh_enable_max_dic">Enable Max Discount</label>
+                <input type="checkbox" class="form-check-input" id="sh_enable_max_dic" name="sh_enable_max_dic" t-model="props.partner.sh_enable_max_dic" />
+            </div>
+            <t t-if="props.partner.sh_enable_max_dic">
+                <div class="row mt-2">
+                    <div class="partner-detail col-md-6" style="min-width: 300px; max-width: 100%;">
+                        <label class="form-label label" for="sh_maximum_discount">Maximum Discount</label>
+                        <input type="number" step="0.01" class="detail form-control" id="sh_maximum_discount" name="sh_maximum_discount" t-model="props.partner.sh_maximum_discount" />
+                    </div>
+
+                    <div class="partner-detail col-md-6" style="min-width: 300px; max-width: 100%;">
+                        <label class="form-label label" for="sh_discount_type">Discount Type</label>
+                        <select class="form-select" id="sh_discount_type" name="sh_discount_type" t-model="props.partner.sh_discount_type">
+                            <option value="percentage">Percentage (%)</option>
+                            <option value="fixed">Fixed</option>
+                        </select>
+                    </div>
+                </div>
+            </t>
+
+
+            <!-- <t t-if="props.partner.sh_enable_max_dic">
+                <div class="partner-detail col mt-2" style="min-width: 450px;max-width: 630px;">
+                    <label class="form-label label" for="sh_maximum_discount">Maximum Discount</label>
+                    <input type="number" step="0.01" class="detail form-control" id="sh_maximum_discount" name="sh_maximum_discount" t-model="props.partner.sh_maximum_discount" />
+                </div>
+
+                <div class="partner-detail col mt-2" style="min-width: 450px;max-width: 630px;">
+                    <label class="form-label label" for="sh_discount_type">Discount Type</label>
+                    <select class="form-select" id="sh_discount_type" name="sh_discount_type" t-model="props.partner.sh_discount_type">
+                        <option value="percentage">Percentage (%)</option>
+                        <option value="fixed">Fixed</option>
+                    </select>
+                </div>
+            </t> -->
+        </xpath>
+
+    </t>
+    <!-- <t t-if="props.partner.sh_enable_max_dic">
+                <div class="d-flex flex-wrap gap-3 mt-2">
+                    <div class="partner-detail" style="flex: 1; ">
+                        <label class="form-label label" for="sh_maximum_discount">Maximum Discount</label>
+                        <input type="number" step="0.01" class="detail form-control" id="sh_maximum_discount" name="sh_maximum_discount" t-model="props.partner.sh_maximum_discount" />
+                    </div>
+
+                    <div class="partner-detail ml-2" style="flex: 1; min-width: 450px; max-width: 450px;">
+                        <label class="form-label label" for="sh_discount_type">Discount Type</label>
+                        <select class="form-select" id="sh_discount_type" name="sh_discount_type" t-model="props.partner.sh_discount_type">
+                            <option value="percentage">Percentage (%)</option>
+                            <option value="fixed">Fixed</option>
+                        </select>
+                    </div>
+                </div>
+            </t> -->
+
+    <!-- <t t-name='PartnerDetailsEdit' t-inherit='point_of_sale.PartnerDetailsEdit' t-inherit-mode="extension">
+
+        <xpath expr="//input[@id='vat']/ancestor::div[contains(@class, 'partner-detail')]" position="after">
+
+            <div class="partner-detail col">
+                <label class="form-label label" for="sh_enable_max_dic">Enable Max Discount</label>
+                <input type="checkbox" class="form-check-input" id="sh_enable_max_dic" name="sh_enable_max_dic" t-model="props.partner.sh_enable_max_dic" />
+
+
+            </div>
+
+            <div class="partner-detail col" style="max-width: 450px;">
+                <label class="form-label label" for="sh_maximum_discount">Maximum Discount</label>
+                <input type="number" step="0.01" class="detail form-control" id="sh_maximum_discount" name="sh_maximum_discount" t-model="props.partner.sh_maximum_discount" t-att-value="props.partner.sh_maximum_discount" />
+            </div>
+
+
+            <div class="partner-detail col" style="max-width: 450px;">
+                <label class="form-label label" for="sh_discount_type">Discount Type</label>
+                <select class="form-select" id="sh_discount_type" name="sh_discount_type" t-model="props.partner.sh_discount_type">
+                    <option value="percentage">Percentage (%)</option>
+                    <option value="fixed">Fixed</option>
+                </select>
+            </div>
+
+
+        </xpath>
+    </t> -->
+
+
+</templates>
+
+
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_button.PartnerListScreen" t-inherit="point_of_sale.PartnerListScreen" t-inherit-mode="extension">
+        <xpath expr="//th[class('partner-line-email')]" position="after">
+            <th class="py-2">Discount</th>
+            <th class="py-2">Discount Type</th>
+
+        </xpath>
+    </t>
+</templates> -->
+<!-- <templates id="template" xml:space="preserve">
+
+ 
+    <t t-extend="point_of_sale.PartnerLine">
+        <t t-jquery="td.partner-line-email" t-operation="after">
+            <td class="partner-line-discount py-2">
+                <t t-esc="props.partner.pos_max_discount_value || '0'"/>
+            </td>
+            <td class="partner-line-discount-type py-2">
+                <t t-esc="props.partner.pos_discount_type === 'percentage' ? 'Percentage' : 'Fixed'"/>
+            </td>
+        </t>
+    </t>
+
+    <t t-extend="point_of_sale.PartnerListScreen">
+        <t t-jquery="th.partner-line-email" t-operation="after">
+            <th class="py-2">Discount</th>
+            <th class="py-2">Discount Type</th>
+        </t>
+    </t>
+
+</templates> -->

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_res_customize.PaymentScreenOrderNumber" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension" owl="1">
+        <xpath expr="//PaymentScreenPaymentLines" position="after">
+            <div class="d-flex justify-content-center mt-2">
+                <input type="text" t-att-value="this.customInputState.orderNumber" t-on-input="onOrderNumberChange"  class="form-control form-control-md" style="width: 300px; height: 30px; border: 2px solid black;background-color: #ffffff;" placeholder="Order Number" />
+            </div>
+
+            <!-- <div class="d-flex justify-content-center mt-2">
+                <label class="me-2 fw-bold">
+            Order Number <span style="color:red;">*</span>
+                </label>
+                <input type="text" t-att-value="this.customInputState.orderNumber" t-on-input="onOrderNumberChange" class="form-control form-control-lg" style="width: 300px; height: 30px; border: 2px solid black;" placeholder="Enter Order Number" />
+            </div> -->
+
+
+        </xpath>
+    </t>
+
+</templates>

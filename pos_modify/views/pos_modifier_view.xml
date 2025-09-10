@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_modify.product_template_form" model="ir.ui.view">
+            <field name="name">product.template.common.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='options']" position="inside">
+                    <div >
+                        <field name="is_modifier"/>
+                        <label for="is_modifier"/>
+                    </div>
+                    
+                </xpath>
+            </field>
+        </record>
+
+
+    <record id="pos_modify.view_pos_modifier_form" model="ir.ui.view">
+        <field name="name">pos_modifier.form</field>
+        <field name="model">pos.modifier</field>
+        <field name="arch" type="xml">
+            <form string="Modifiers">
+                <div class="oe_title">
+                    <label for="name" string="Modifiers Name"/>
+                    <h1>
+                        <field class="text-break" name="name" options="{'line_breaks': False}" widget="text" placeholder="e.g. Burger Menu"/>
+                    </h1>
+                </div>
+                <field name="modifier_line_ids">
+                    <tree editable="bottom">
+                        <field name="product_id" context="{'default_available_in_pos': True}"/>
+                        <field name="modifier_price"/>
+                        <field name="lst_price"/>
+                    </tree>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <record id="pos_modify.view_pos_modifier_tree" model="ir.ui.view">
+        <field name="name">pos_modifier.tree</field>
+        <field name="model">pos.modifier</field>
+        <field name="arch" type="xml">
+            <tree string="Modifiers">
+                <field name="name" />
+                <field name="base_price" />
+                <field name="num_of_products"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="pos_modify.action_pos_modifier" model="ir.actions.act_window">
+        <field name="name">Modifier Choices</field>
+        <field name="res_model">pos.modifier</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+<menuitem id="pos_modify.menu_pos_modifier"
+              name="Product Modifiers"
+              parent="point_of_sale.pos_config_menu_catalog"
+              action="pos_modify.action_pos_modifier"
+              sequence="30" />
+  
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_restaurant.DummyFloorScreen">
+        <div class="dummy-floor-screen" style="text-align:center; padding:50px;">
+            <h2>POS Floor Screen Disabled</h2>
+            <p>The floor layout is hidden as per configuration.</p>
+        </div>
+    </t>
+</templates>

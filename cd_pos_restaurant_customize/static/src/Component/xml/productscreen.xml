@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Table Number and Change Table -->
+<t t-if="!order.order_type || order.order_type !== 'Takeaway'">
+    <div class="table-info">
+        <span class="table-number">
+            <t t-esc="table.name"/>
+        </span>
+        <button class="change-table-button" t-on-click="() => this.env.pos.showScreen('FloorScreen')">
+            Change table
+        </button>
+    </div>
+</t>
+
+</templates>
+
+
+<!-- <templates xml:space="preserve">
+
+  <t t-name="YourModule.SessionStartDialog" owl="1">
+    <div class="session-start-dialog">
+      <div class="dialog-content">
+        <h3><t t-esc="state.title"/></h3>
+      </div>
+      <div class="dialog-buttons">
+        <t t-foreach="state.orderTypes" t-as="type" t-key="type.id">
+          <button t-att-class="type.show_select_table_btn ? 'btn btn-primary' : 'btn btn-secondary'" t-on-click="() => onOrderTypeClick(type)">
+            <t t-esc="type.name"/>
+          </button>
+        </t>
+      </div>
+    </div>
+  </t>
+
+</templates> -->
+
+
+
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="custom_pos_popup.SaleTypePopupWidget" owl="1">
+        <div class="modal-dialog">
+            <div class="popup popup-textinput">
+                <header class="title">
+                    <t t-esc="props.title"/>
+                </header>
+                <div class="body">
+                    <div class="sale-type-list">
+                        <t t-foreach="state.saleTypes" t-as="saleType" t-key="saleType.id">
+                            <button class="sale-type-button" t-att-class="state.selectedSaleTypeId === saleType.id ? 'selected' : ''" t-on-click="() => this.selectItem(saleType)">
+                                <t t-if="saleType.icon_code">
+                                    <i t-att-class="saleType.icon_code"/>
+                                </t>
+                                <t t-esc="saleType.name"/>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+                <div class="footer">
+                    <button class="button cancel" t-on-click="cancel">
+                        <t t-esc="props.cancelText"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates> -->

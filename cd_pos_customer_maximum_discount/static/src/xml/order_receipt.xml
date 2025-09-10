@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="total_quantity_pos.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.data.rounding_applied']" position="after">
+
+            <div class="table-responsive-md">
+                <table class="table table-sm table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Total Items</th>
+                            <th scope="col">Total Quantity</th>
+                            <th scope="col">Total Discount:</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-active">
+                            <td>
+                                <t t-esc="props.data.ItemCount"/>
+                            </td>
+                            <td>
+                                <span>
+                                    <t t-esc="props.data.TotalQuantity"/>
+pcs</span>
+                            </td>
+                            <td>
+                                <span>
+                                    <t t-esc="props.data.TotalDiscount"/>
+%</span>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </t>
+</templates> 
+
+

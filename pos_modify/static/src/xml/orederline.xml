@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<templates id="template" xml:space="preserve">
+    <!-- <t t-name="pos_modifiers.OrderlineModifiers" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[hasclass('orderline')]" position="inside">
+            <li class="orderline">
+                <div class="product-name">
+        Cheese Pizza
+                </div>
+                <div class="price">
+        500 SR
+                </div>
+
+                <li class="suborderline ms-3 ps-3 border-start">
+                    <div class="subproduct-name text-muted">
+            + Extra Cheese
+                    </div>
+                    <div class="price small text-muted">
+            50 SR
+                    </div>
+                </li>
+
+                <li class="suborderline ms-3 ps-3 border-start">
+                    <div class="subproduct-name text-muted">
+            + Jalapenos
+                    </div>
+                    <div class="price small text-muted">
+            30 SR
+                    </div>
+                </li>
+            </li> -->
+
+            <!-- <t t-set="orderlines" t-value="props.order.get_orderlines()"/>
+
+            <t t-foreach="orderlines" t-as="line" t-key="line.cid">
+                <t t-if="!line.modifier_parent_uid">
+                    <li class="orderline">
+                        <div class="product-name">
+                            <t t-esc="line.productName"/>
+                        </div>
+                        <div class="price">
+                            <t t-esc="line.get_display_price()"/>
+ SR
+                        </div>
+
+                
+            <t t-foreach="(orderlines || []).filter((l) => l.modifier_parent_uid === line.cid)" t-as="subline" t-key="subline.cid">
+                <li class="suborderline">
+                    <div class="subproduct-name">
+                            +                        <t t-esc="subline.productName"/>
+                    </div>
+                    <div class="price">
+                        <t t-esc="subline.get_display_price()"/>
+ SR
+                    </div>
+                </li>
+            </t>
+        </li>
+    </t>
+</t> -->
+<!-- </xpath> -->
+
+<!-- <xpath expr="//li[hasclass('orderline')]" position="inside">
+
+                                    <t t-foreach="orderlines" t-as="line" t-key="line.id">
+                                    <t t-if="!line.modifier_parent_uid">
+                                    <li class="orderline">
+                                    <div class="product-name">
+                                    <t t-esc="line.productName"/>
+                                    </div>
+                                    <div class="price">
+                                    <t t-esc="line.get_display_price()"/>
+                                    SR
+                                    </div>
+
+                                    <t t-foreach="orderlines.filter((l) => l.modifier_parent_uid === line.cid)" t-as="subline">
+                                    <li class="suborderline">
+                                    <div class="subproduct-name">+                                    <t t-esc="subline.productName"/>
+                                    </div>
+                                    <div class="price">
+                                    <t t-esc="subline.get_display_price()"/>
+                                    SR</div>
+                                    </li>
+                                    </t>
+                                    </li>
+                                    </t>
+                                    </t> -->
+<!-- <t t-if="line.selected_modifiers and line.selected_modifiers.length">
+                                    <ul class="orderline-modifiers list-unstyled p-2 mb-1 rounded" style="background-color: #d1ecf1; font-size: 90%;">
+                                    <t t-foreach="line.selected_modifiers" t-as="mod" t-key="mod.id">
+                                    <li class="d-flex justify-content-between align-items-center border-bottom py-1">
+                                    <div class="d-flex align-items-center gap-2">
+                                    <span>
+                                    <t t-esc="Array.isArray(mod.name) ? mod.name[1] : mod.name" />
+                                    </span>
+                                    <span class="ms-2">
+                                    <t t-esc="mod.qty || 1" /> Units at SR <t t-esc="mod.price" /> / Units
+                                    </span>
+                                    </div>
+                                    <div class="fw-bold text-end">
+                                    ₹ <t t-esc="(mod.price || 0) * (mod.qty || 1)" />
+                                    </div>
+                                    </li>
+                                    </t>
+                                    </ul>
+                                    </t> -->
+<!-- </xpath> -->
+</t>
+</templates>
+
+<!-- <t t-foreach="orderlines" t-as="line">
+    <t t-if="!line.modifier_parent_uid">
+        <li class="orderline">
+            <div class="product-name">
+                <t t-esc="line.productName"/>
+            </div>
+            <div class="price">
+                <t t-esc="line.get_display_price()"/> SR
+            </div>
+
+          
+<t t-foreach="orderlines.filter((l) => l.modifier_parent_uid === line.cid)" t-as="subline">
+    <li class="suborderline">
+        <div class="subproduct-name">+            <t t-esc="subline.productName"/>
+        </div>
+        <div class="price">
+            <t t-esc="subline.get_display_price()"/>
+ SR</div>
+    </li>
+</t>
+</li>
+</t>
+</t> -->
+
+<!--    <t t-if="!props.line.modifier_parent_uid">
+    <li class="orderline">
+        <div class="product-name">
+            <t t-esc="props.line.productName"/>
+        </div>
+
+        <t t-if="props.line.modifierChildren and props.line.modifierChildren.length">
+            <div class="modifier-lines">
+                <t t-foreach="props.line.modifierChildren" t-as="child" t-key="child.cid">
+                    <t t-if="child and child.get_product">
+                        <div class="modifier-line">
+                            <t t-esc="child.get_product().display_name"/>
+                            <span class="price">
+                                <t t-esc="child.get_base_price()"/> SR
+                            </span>
+                        </div>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </li>
+</t> -->
+
+<!-- 
+            <t t-if="!props.line.modifier_parent_uid">
+                <li class="orderline">
+                    <div class="product-name">
+                        <t t-esc="line.productName"/>
+                    </div>
+            
+                    <t t-if="props.line.modifierChildren and props.line.modifierChildren.length">
+                        <div class="modifier-lines">
+                            <t t-foreach="props.line.modifierChildren" t-as="child" t-key="child.cid">
+                                <div class="modifier-line">
+                                    <t t-if="child.get_product"> <t-if="child and child.get_product"/>
+                                        <span class="price">
+                                            <t t-esc="child.get_base_price()"/> SR</span>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </li>
+            </t> -->
+

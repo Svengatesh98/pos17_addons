@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_custom.ProductPreviewPopup" owl="1">
+        <div class="popup popup-custom">
+            <div class="popup-title">Add Product</div>
+            <div class="popup-content">
+                <p><strong>Name:</strong> <t t-esc="props.product.display_name"/></p>
+                <p><strong>Price:</strong> <t t-esc="props.product.price"/></p>
+                <!-- Optional: Product image -->
+                <!-- <img t-att-src="'/web/image?model=product.product&id=' + props.product.id + '&field=image_128'" height="100"/> -->
+            </div>
+            <div class="popup-footer">
+                <button t-on-click="confirmSelection" class="btn btn-primary">Add</button>
+                <button t-on-click="cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </t>
+</templates>

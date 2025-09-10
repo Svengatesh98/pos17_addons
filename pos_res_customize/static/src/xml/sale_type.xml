@@ -1,0 +1,114 @@
+<templates xml:space="preserve">
+    <t t-name="pos_restaurant.SaleTypePopup" owl="1">
+        <div class="modal-backdrop show" style="background: rgba(0, 0, 0, 0.6); position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1040;"></div>
+        <div class="modal-dialog" style="max-width: 600px; margin: 10% auto; z-index: 1050;">
+            <div class="modal-content rounded shadow-lg" style="border: none;">
+                <div class="modal-header bg-primary text-white rounded-top">
+                    <h5 class="modal-title fw-bold">
+                        <t t-esc="props.title"/>
+                    </h5>
+                </div>
+                <div class="modal-body selection-grid d-flex flex-wrap justify-content-center p-4">
+                    <t t-foreach="saleTypes" t-as="type" t-key="type.id">
+                        <button 
+                            class="btn btn-outline-primary m-2 px-4 py-2 rounded-pill shadow-sm fw-semibold"
+                            t-on-click="() => selectSaleType(type)"
+                            style="min-width: 120px;">
+                            <t t-esc="type.name"/>
+                        </button>
+                    </t>
+                </div>
+                <div class="modal-footer d-flex justify-content-end bg-light rounded-bottom px-4 py-2">
+                    <button class="btn btn-secondary rounded-pill px-4" t-on-click="cancel">
+                        <t t-esc="props.cancelText or 'Cancel'"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
+
+
+
+
+
+
+
+<!-- <templates xml:space="preserve">
+    <t t-name="pos_restaurant.SaleTypePopup" owl="1">
+        <div class="modal-dialog" style="max-width: 500px;">
+            <div class="modal-content shadow rounded border-0">
+                <div class="modal-header bg-primary text-white rounded-top">
+                    <h5 class="modal-title fw-bold">
+                        <t t-esc="props.title"/>
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <t t-foreach="saleTypes" t-as="type" t-key="type.id">
+                            <button class="btn btn-outline-primary px-4 py-2 rounded-pill fw-semibold shadow-sm"
+                                    t-on-click="() => selectSaleType(type)">
+                                <t t-esc="type.name"/>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="modal-footer justify-content-center bg-light rounded-bottom">
+                    <button class="btn btn-secondary px-4 py-2 rounded-pill" t-on-click="cancel">
+                        <t t-esc="props.cancelText or 'Cancel'"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates> -->
+
+<!-- <?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="pos_restaurant.SaleTypePopup" owl="1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <t t-esc="props.title"/>
+                    </h5>
+                </div>
+                <div class="modal-body selection-grid">
+                    <t t-foreach="saleTypes" t-as="type" t-key="type.id">
+                        <button class="btn btn-primary m-2" t-on-click="() => selectSaleType(type)">
+                            <t t-esc="type.name"/>
+                        </button>
+                    </t>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" t-on-click="cancel">
+                        <t t-esc="props.cancelText or 'Cancel'"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates> -->
+
+
+
+<!-- <?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="pos_restaurant.SaleTypePopup" owl="1">
+        <div class="popup popup-sale-type">
+            <div class="title"><t t-esc="props.title"/></div>
+            <div class="selection-grid">
+                <t t-foreach="saleTypes" t-as="type" t-key="type.id">
+                    <button class="button" t-on-click="() => selectSaleType(type)">
+                        <t t-esc="type.name"/>
+                    </button>
+                </t>
+            </div>
+            <div class="footer">
+                <button class="button cancel" t-on-click="cancel"><t t-esc="props.cancelText"/></button>
+            </div>
+        </div>
+    </t>
+</templates> -->

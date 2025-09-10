@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+
+    <t t-name="OrderChangeReceipt" t-inherit="pos_restaurant.OrderChangeReceipt" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('pos-receipt')]" position="replace">
+           <div class="pos-receipt" style="width:100%;">
+                <div class="pos-receipt-title"> 
+                 <strong> <t t-esc="changes.sequence_number" />  </strong>  
+                </div>
+                <br /> 
+                <div class="pos-receipt-title" >
+                    <span t-esc="changes.uid" />
+                </div> 
+                (<t t-esc='changes.date_custom'/> <t t-esc='changes.hoursampm'/>)
+                
+                <t t-if="changes.floor || changes.table">
+                    <br />
+                    <div class="pos-receipt-title">
+                        <t t-esc="changes.floor" /> / <t t-esc="changes.table"/>
+                    </div>
+                </t>
+                <br />
+                <t t-if="changes.dine_in">
+                    <div>Dine In</div>
+                </t>
+                <t t-if="changes.takeaway">
+                    <div>Take Away</div>
+                </t>
+
+                <t t-if="changes.cancelled.length > 0">
+                    <div class="pos-order-receipt-cancel" style="width:100%;">
+                        <div class="pos-receipt-title">
+                            CANCELLED
+                            
+                        </div>
+                        <br />
+
+                        <table style="width:100%">
+                            <tr>
+                                <td style="border-bottom: 1px solid black;padding-right: 5px;">Item </td>
+                                <td style="border-bottom: 1px solid black;border-left: 1px solid black;padding-left: 5px;"> Qty </td>
+                                <td style="border-bottom: 1px solid black;border-left: 1px solid black;padding-left: 5px;"> Total </td> 
+                            </tr>
+                            <tr t-foreach="changes.cancelled" t-as="change">
+                                <td style="border-bottom: 1px solid #DDDDDD; text-align: center;">
+                                    <t t-esc="change.name"/>
+                                     <t t-if="change.arabic_name">
+                                        <t t-esc="change.arabic_name"/>
+									 </t>
+									 <t t-if="change.line_note">
+										<div class="line_note_div">
+											<t t-esc="change.line_note"/>
+										</div>
+                                    </t>
+                                </td>
+                                <td style="border-bottom: 1px solid #DDDDDD; padding-left: 5px;">
+                                    <t t-esc="change.qty"/>
+                                </td>
+                               
+                                <td t-if="change.note" style="border-bottom: 1px solid #DDDDDD; padding-left: 5px;">
+                                    <t t-esc="change.line_total"/>
+                                </td>
+                                 
+                            </tr>
+                        </table>
+                        <br />
+                        <br />
+                    </div>
+                </t>
+
+                <t t-if="changes.new.length > 0">
+                    
+                    <div class="pos-receipt-title" style="width:100%;">
+                        NEW
+                    </div>
+                    <br />
+ 
+                    <table style="width:100%">
+                        <tr>
+                            <td style="border-bottom: 1px solid black;padding-right: 5px;">Item </td>
+                            <td style="border-bottom: 1px solid black;border-left: 1px solid black;padding-left: 5px;"> Qty </td>
+                            <td style="border-bottom: 1px solid black;border-left: 1px solid black;padding-left: 5px;"> Total </td> 
+                        </tr>
+                        <tr t-foreach="changes.new" t-as="change">
+                            <td style="border-bottom: 1px solid #DDDDDD; text-align: left;">
+                                <t t-esc="change.name"/>
+                                <t t-if="change.arabic_name">
+                                        <t t-esc="change.arabic_name"/>
+								</t>
+								 <t t-if="change.line_note">
+										<div class="line_note_div">
+											<t t-esc="change.line_note"/>
+										</div>
+                                 </t>
+                            </td>
+                            <td style="border-bottom: 1px solid #DDDDDD; padding-left: 5px;">
+                                <t t-esc="change.qty"/>
+                            </td>
+                           
+                            <td  style="border-bottom: 1px solid #DDDDDD; padding-left: 5px;">
+                                <t t-esc="change.line_total"/>
+                            </td>
+                             
+                        </tr>
+                    </table>
+
+                     <br />
+                      
+                    
+                </t>
+           </div>
+        </xpath>
+    </t>
+    
+</templates>

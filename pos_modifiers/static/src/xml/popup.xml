@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="pos_modifiers.ToppingsButton" owl="1">
+    <!-- static template = "pos_modifiers.ToppingsButton"; -->
+    <button class="control-button btn btn-light rounded-0 fw-bolder" t-on-click="() => this.onClick()">
+      <i class="fa fa-commenting" aria-hidden="true"/>
+      <span>Toppings</span>
+    </button>
+  </t>
+
+
+
+  <!-- Extend Orderline component to show modifiers
+  <t t-name="pos_modifiers.OrderlineModifiers" owl="1" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+    <xpath expr="//div[contains(@class, 'orderline-product-name')]" position="after">
+      <div t-if="props.line.selected_modifiers?.length" class="text-muted small mt-1">
+        <t t-foreach="props.line.selected_modifiers" t-as="mod" t-key="mod.id">
+          <div>-            <t t-esc="mod.desc" />
+ (            <t t-esc="mod.price.toFixed(2)" />
+ SR)</div>
+        </t>
+      </div>
+    </xpath>
+  </t> -->
+</templates>
+
+
+

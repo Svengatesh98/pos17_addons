@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="pos_form_view_inherit_restaurant" model="ir.ui.view">
+        <field name="name">pos.restaurant.view.pos.pos.form</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='table_id']" position="after">
+                <!-- <field name="pos_customer_code"/>
+                <field name="sale_order_type_id"/> -->
+                <field name="pos_customer_code" readonly="1"/>
+                <field name="sale_order_type_id" readonly="1"/>
+
+            </xpath>
+        </field>
+
+    </record>
+</odoo>

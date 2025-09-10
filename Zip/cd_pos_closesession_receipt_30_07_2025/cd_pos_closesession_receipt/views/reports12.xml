@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <template id="report_session_closing_report" name="POS Session Closing Report">
+      <t t-name="cd_pos_closesession_popup.report_session_closing_report">
+        <t t-call="web.html_container">
+          <t t-call="web.external_layout">
+            <div class="page" style="font-size: 14px; font-family: Arial; padding: 10px;">
+              
+              <!-- Header Information -->
+              <div style="text-align: center; margin-bottom: 15px;">
+                <h2 style="margin: 5px 0; font-size: 18px;">POS Session Closing Report</h2>
+                <div style="margin-bottom: 10px;">
+      
+                
+                <!-- <strong>Company:</strong> -->
+                   <!--  <strong>POS:</strong> <span t-esc="pos"/> | 
+                  <strong>User:</strong> <span t-esc="username"/> -->
+                </div>
+                <!-- <div style="margin-bottom: 15px;"> -->
+                  <!-- <strong>Session:</strong> <span t-esc="session.name"/> |  -->
+                  <!-- <strong>Date:</strong> <span t-esc="date_time"/> -->
+                <!-- </div> -->
+              </div>
+
+              <!-- Payment Methods Table -->
+              <!-- <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                <thead>
+                  <tr style="border-bottom: 1px solid #000;">
+                    <th style="text-align: left; padding: 5px; width: 40%;">Payment Method</th>
+                    <th style="text-align: right; padding: 5px; width: 20%;">Expected</th>
+                    <th style="text-align: right; padding: 5px; width: 20%;" t-if="payment_data|any('is_cash')">Counted</th>
+                    <th style="text-align: right; padding: 5px; width: 20%;" t-if="payment_data|any('is_cash')">Difference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="payment_data" t-as="payment">
+                    <tr style="border-bottom: 1px solid #ddd;">
+                      <td style="padding: 5px;">
+                        <span t-esc="payment.name"/>
+                      </td>
+                      <td style="text-align: right; padding: 5px;">
+                        <span t-esc="payment.formatted_amount"/>
+                      </td>
+                      <td style="text-align: right; padding: 5px;" t-if="payment.is_cash">
+                        <span t-esc="payment.formatted_counted"/>
+                      </td>
+                      <td style="text-align: right; padding: 5px;" t-if="payment.is_cash">
+                        <t t-set="difference" t-value="payment.counted - payment.amount"/>
+                        <span t-esc="format_currency(difference, currency)"/>
+                      </td>
+                    </tr>
+                  </t>
+                </tbody>
+                <tfoot>
+                  <tr style="border-top: 2px solid #000;">
+                    <td style="padding: 5px; font-weight: bold;">Total</td>
+                    <td style="text-align: right; padding: 5px; font-weight: bold;">
+                      <span t-esc="total_expected"/>
+                    </td>
+                    <td style="text-align: right; padding: 5px; font-weight: bold;" t-if="payment_data|any('is_cash')">
+                      <span t-esc="total_counted"/>
+                    </td>
+                    <td style="text-align: right; padding: 5px; font-weight: bold;" t-if="payment_data|any('is_cash')">
+                      <span t-esc="total_difference"/>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table> -->
+
+              <!-- Additional Information -->
+              <!-- <div style="margin-top: 30px; font-size: 12px;">
+                <div style="margin-bottom: 5px;">
+                  <strong>Session Start:</strong> 
+                  <span t-esc="session.start_at" t-options="{'widget': 'datetime'}"/>
+                </div>
+                <div style="margin-bottom: 5px;">
+                  <strong>Session End:</strong> 
+                  <span t-esc="session.stop_at" t-options="{'widget': 'datetime'}"/>
+                </div>
+                <div style="margin-bottom: 5px;">
+                  <strong>Total Orders:</strong> 
+                  <span t-esc="len(session.order_ids)"/>
+                </div>
+              </div> -->
+
+              <!-- Signature Line -->
+              <!-- <div style="margin-top: 40px; border-top: 1px solid #000; width: 50%; padding-top: 5px;">
+                <div style="text-align: center;">Authorized Signature</div>
+              </div> -->
+            </div>
+          </t>
+        </t>
+      </t>
+    </template>
+  </data>
+</odoo>

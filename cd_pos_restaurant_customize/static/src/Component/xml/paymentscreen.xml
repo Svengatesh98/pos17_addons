@@ -1,0 +1,14 @@
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <templates id="template" xml:space="preserve">
+  <t t-name="pos_customize_kanak.PaymentScreenOrderInput" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension" owl="1">
+
+        <xpath expr="//PaymentScreenPaymentLines" position="after">
+            <center class="mt-3 mb-2">
+                <input type="text" id="pos_order_number" class="form-control" style="width:300px; height:30px; resize: none;" placeholder="Order Number" />
+            </center>
+        </xpath>
+
+    </t>
+  </templates>
+</odoo> -->

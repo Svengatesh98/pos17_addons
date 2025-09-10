@@ -1,0 +1,108 @@
+.background-wrapper {
+    background-image: url('/pos_res_table_hide/static/src/images/restaurant.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", sans-serif;
+}
+
+.session-start-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.branding-header {
+    margin-bottom: 30px;
+    text-align: center;
+
+    .brand-title {
+        font-size: 24px;
+        color: #fff;
+        margin-right: 8px;
+    }
+
+    .highlight {
+        font-size: 28px;
+        font-weight: bold;
+        color: #c084fc;
+        animation: fadeInUp 1s ease-in-out;
+    }
+}
+
+.pos-welcome-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 35px 45px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+}
+
+.dialog-title {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.dialog-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .btn-start {
+        background-color: #7c3aed;
+        color: white;
+        font-size: 16px;
+        padding: 12px 24px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-start:hover {
+        background-color: #5b21b6;
+        transform: scale(1.03);
+    }
+
+    .btn-back {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 15px;
+        padding: 10px 24px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(4px);
+        cursor: pointer;
+    }
+
+    .btn-back:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

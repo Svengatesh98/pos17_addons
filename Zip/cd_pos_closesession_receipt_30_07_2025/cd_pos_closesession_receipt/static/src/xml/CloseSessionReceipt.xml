@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates id="template" xml:space="preserve">
+    <t t-name="cd_pos_closesession_popup.CloseSessionReceipt" owl="1">
+        <div class="pos-receipt">
+            <h3>POS Session Closing Report</h3>
+            <p><strong>Session:</strong> <t t-esc="session_name"/></p>
+            <p><strong>Date:</strong> <t t-esc="date_time"/></p>
+
+          
+        </div>
+    </t>
+</templates>
+

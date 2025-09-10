@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_modifiers.OrderlineModifiers" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[hasclass('orderline')]" position="inside">
+            <t t-if="line.selected_modifiers and line.selected_modifiers.length">
+                <ul class="orderline-modifiers list-unstyled p-2 mb-1 rounded" style="background-color: #d1ecf1; font-size: 90%;">
+                    <t t-foreach="line.selected_modifiers" t-as="mod" t-key="mod.id">
+                        <li class="d-flex justify-content-between align-items-center border-bottom py-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <!-- <i class="fa fa-trash text-danger cursor-pointer"
+                                   role="button"
+                                   aria-label="Remove"
+                                   t-on-click="() => props.line.onRemoveModifier(mod.id)" /> -->
+                                <span>
+                                    <t t-esc="Array.isArray(mod.desc) ? mod.desc[1] : mod.desc" />
+                                </span>
+                                <span class="ms-2">
+                                    <t t-esc="mod.qty || 1" /> Units at SR <t t-esc="mod.price" /> / Units
+                                </span>
+                            </div>
+                            <div class="fw-bold text-end">
+                                ₹ <t t-esc="(mod.price || 0) * (mod.qty || 1)" />
+                            </div>
+                        </li>
+                    </t>
+                </ul>
+            </t>
+        </xpath>
+    </t>
+</templates>
+
+<!-- 
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_modifiers.OrderlineModifiers" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[hasclass('orderline')]" position="inside">
+            <t t-if="line.selected_modifiers">
+                <ul class="orderline-modifiers ps-2 mb-1" style="font-size: 90%; color: #444;">
+                    <t t-foreach="line.selected_modifiers" t-as="mod" t-key="mod.id">
+                        <li class="d-flex justify-content-between align-items-center">
+                         <button type="button" class="btn btn-sm btn-link text-danger"
+                                t-on-click="() => onRemoveModifier(mod.id)">
+                                <i class="fa fa-trash"/>
+                            </button>
+                            <div>
+                                ➕<t t-esc="mod.name" />
+                                × <t t-esc="mod.qty || 1" />
+                                <t t-if="mod.price"> (+<t t-esc="mod.price" />)</t>
+                            </div>
+                           
+                        </li>
+                    </t>
+                </ul>
+            </t>
+        </xpath>
+    </t>
+</templates> -->
+
+
+<!-- <templates id="template" xml:space="preserve">
+    <t t-name="pos_modifiers.OrderlineModifiers" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[hasclass('orderline')]" position="inside">
+            <t t-if="line.selected_modifiers">
+                <ul class="orderline-modifiers ps-2 mb-1" style="font-size: 90%; color: #444;">
+                    <t t-foreach="line.selected_modifiers" t-as="mod" t-key="mod.id">
+                        <li>
+                            ➕ <t t-esc="mod.name" />
+                            × <t t-esc="mod.qty || 1" />
+                            <t t-if="mod.price"> (+<t t-esc="mod.price" />)</t>
+                        </li>
+                    </t>
+                </ul>
+            </t>
+        </xpath>
+    </t>
+</templates> -->
+
+
+<!-- <templates id="template" xml:space="preserve">
+    <t t-name="pos_modifiers.OrderlineModifiers" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[hasclass('orderline')]/div[hasclass('d-flex')]" position="after">
+            <t t-if="line.modifier_ids">
+                <div class="ps-2">
+                    <b>Modifier:</b>
+                    <t t-esc="Array.isArray(line.modifier_ids) ? line.modifier_ids[1] : line.modifier_ids"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates> -->
+
+<!-- <templates id="template" xml:space="preserve">
+    <t t-name="Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[hasclass('orderline')]/div[hasclass('d-flex')]" position ='after'>
+            <br/>
+            <t-if ='line.modifier_ids'>
+                <span>
+                    <b>Modifier:</b>
+                    <t t-esc ='line.modifier_ids[1]'/>
+                </span>
+            </t>
+        </xpath>
+    </t>
+</templates> -->
+
+    <!-- is_modifier:this.get_product().is_modifier,
+        modifier_grp_ids:this.get_product().modifier_grp_ids,
+        modifier_ids:this.get_product().modifier_grp_ids, -->
+    <!-- <t t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[@class='orderline p-2 lh-sm cursor-pointer']" position="inside">
+            <xpath expr=".//div[@class='product-name']" position="after">
+                <attribute name="class">12</attribute>
+                  <li t-if="line and line.selected_modifiers and line.selected_modifiers.length">
+        <ul class="orderline-modifiers ps-2 mb-1" style="font-size: 90%; color: #444;">
+          <t t-foreach="line.selected_modifiers" t-as="mod" t-key="mod.id">
+            <li>
+              ➕ <t t-esc="Array.isArray(mod.name) ? mod.name[1] : mod.name" />
+              × <t t-esc="mod.qty || 1" />
+              <t t-if="mod.price"> (+<t t-esc="mod.price" />)</t>
+            </li>
+          </t>
+        </ul>
+      </li>
+
+
+
+
+
+
+            </xpath>
+        </xpath>
+    </t> -->

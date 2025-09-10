@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- <t t-name="BackToFloorButtonSelectTable" t-inherit="pos_restaurant.BackToFloorButton" t-inherit-mode="extension" owl="1">
+        <xpath expr="//span[@t-else='']" position="inside">
+            <span class="order-button floor-button" t-att-class="{ oe_hidden: saletype_takeaway }" t-on-click="backToFloorScreen">
+                <i role="img" aria-label="Back to floor" title="Back to floor" class="fa fa-angle-double-left"></i>
+                <span>Please Select table</span>
+                <h2 t-esc="floor"/>
+            </span>
+        </xpath>
+    </t> -->
+    <!-- <t t-name="SaleTypeName" owl="1">
+        <div class="oe_status">
+            <span><span t-esc="saletypename" class="saletypename"/></span>
+        </div>
+    </t> -->
+    <!-- <t t-name="cd_pos_restaurant_customize.SaleTypeButton" owl="1">
+    <div class="control-button" t-att-class="{ highlight: sale_order_type_id }" t-on-click="onClick">
+            <span class="select_sale_type" aria-label="Info" title="Info">
+                <t t-if="sale_order_type_id">
+                    <t t-foreach='sale_type_list || []' t-as='st' t-key="st.id">
+                        <t t-if="st.id == sale_order_type_id">
+                            <div class="sale-type-image-name">
+                                <img t-att-src="'/web/image/sale.order.type/' + st.id + '/icon_image'" t-att-alt="st.name" class="sale-type-icon"/>
+                                <span class="sale-type-name">
+                                    <t t-esc='st.name'/>
+                                </span>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+                <t t-else="">
+                    Select Sale Type
+                </t>
+            </span>
+        </div>
+    </t> -->
+<t t-name="cd_pos_restaurant_customize.SaleTypeButton" owl="1">
+    <div class="control-button" t-att-class="{ highlight: sale_order_type_id.value }" t-on-click="onClick">
+        <span class="select_sale_type" aria-label="Info" title="Info">
+            <t t-if="sale_order_type_id.value">
+                <t t-foreach="sale_type_list.value || []" t-as="st" t-key="st.id">
+                    <t t-if="st.id == sale_order_type_id.value">
+                        <div class="sale-type-image-name">
+                            <img t-att-src="'/web/image/sale.order.type/' + st.id + '/icon_image'" t-att-alt="st.name" class="sale-type-icon"/>
+                            <span class="sale-type-name">
+                                <t t-esc="st.name"/>
+                            </span>
+                        </div>
+                    </t>
+                </t>
+            </t>
+            <t t-else="">Select Sale Type</t>
+        </span>
+        <span t-if="!sale_order_type_id.value">Custom PopUp</span>
+    </div>
+</t>
+
+
+
+    <t t-name="SaleTypeWidget" owl="1">
+        <div class="modal-dialog">
+            <div class="popup">
+                <p class="title">Select SaleType</p>
+                <div class="sale_type_girdview" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;margin: 10px;">
+                    <t t-foreach='sale_type_list || []' t-as='st' t-key="st.id">
+                        <div class="sale-type-card" t-att-class="{ selected: st.id == sale_order_type_id }" t-att-data-saletype-id='st.id' t-att-data-saletype-name="st.name" t-att-data-saletype-icon_code="st.icon_code" t-att-data-saletype-is_order_number_required="'True' ? st.is_order_number_required : 'False'" t-on-click="selectItem(st.id)">
+                            <div class="sale-type-content">
+                                <div t-if="st.icon_image" class="sale-type-image">
+                                    <img t-att-src="'/web/image/sale.order.type/' + st.id + '/icon_image'" t-att-alt="st.name" />
+                                </div>
+                                <div class="sale-type-name">
+                                    <t t-esc="st.name"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+    <!-- <t t-name="PaymentScreen" t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('paymentmethods-container')]" position="after">
+            <center>
+                <input type="text" id="pos_customer_code"  style="width:300px; height:30px;resize: none;" placeholder="Order Number"></input>
+            </center>
+        </xpath>
+    </t>
+    <t t-name="OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('cashier')]" position="after">
+            <t t-if="receipt.table">
+                at table <t t-esc="receipt.table" />
+            </t>
+            <t t-if="receipt.table and receipt.customer_count">
+                <div>Guests: <t t-esc="receipt.customer_count" /></div>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('before-footer')]" position="after">
+            <t t-if="receipt.sale_type_name and receipt.sale_type_name !=''">
+                <br/>
+                <div>
+                    Sale Type:
+                    <span t-esc='receipt.sale_type_name' class="pos-receipt-right-align"/>
+                </div>
+            </t>
+            <t t-if="receipt.pos_customer_code and receipt.pos_customer_code !=''">
+                <br/>
+                <div>
+                    Order Number:
+                    <span t-esc='receipt.pos_customer_code' class="pos-receipt-right-align"/>
+                </div>
+            </t>
+        </xpath>
+    </t> -->
+</templates>

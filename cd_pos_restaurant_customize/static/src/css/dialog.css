@@ -1,0 +1,171 @@
+/* .session-start-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: white;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.dialog-content {
+    text-align: center;
+}
+
+.dialog-buttons {
+    margin-top: 20px;
+}
+
+.dialog-buttons .button {
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.dialog-buttons .dinein {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+
+.dialog-buttons .takeaway {
+    background-color: #ffc107;
+    color: black;
+    border: none;
+} */
+.session-start-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* background-image: url('/point_of_sale/static/src/img/splash.png'); */
+    background-image: url('/cd_pos_restaurant_customize/static/src/images/restaurant.png');
+    /* // Odoo POS default image */
+    background-size: cover;
+    background-position: center;
+    z-index: 8888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.loading-container {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+}
+
+/* .dialog-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+} */
+ .dialog-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2); /* More transparent */
+    backdrop-filter: blur(10px); /* Frosted glass blur */
+    -webkit-backdrop-filter: blur(10px); /* Safari support */
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Optional border */
+}
+
+
+.dialog-buttons {
+    margin-top: 20px;
+}
+
+.dialog-buttons .button {
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* .dialog-buttons .dinein {
+    background-color: #007bff;
+    color: white;
+}
+
+.dialog-buttons .takeaway {
+    background-color: #ffc107;
+    color: black;
+} */
+
+
+/* animation */
+.animated-caption {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    animation: fadeInUp 2s ease-out;
+    white-space: nowrap;
+}
+
+.animated-caption .highlight {
+    color: #00d1b2;
+    animation: colorPulse 2s infinite alternate;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 20%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0%);
+    }
+}
+
+@keyframes colorPulse {
+    from {
+        color: #00d1b2;
+    }
+
+    to {
+        color: #ffffff;
+    }
+}
+
+
+/* .button.highlight {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border: 2px solid #0056b3;
+} */

@@ -1,0 +1,43 @@
+.combo-configurator-popup input{
+    -webkit-appearance:none;
+       -moz-appearance:none;
+            appearance:none;
+}
+
+.combo-configurator-popup input.selected + label {
+    box-shadow: 0 0 0 ($border-width * 2) $primary;
+}
+
+
+.orderline-parent {
+    font-weight: bold;
+    color: #333;
+}
+
+.orderline-child {
+    padding-left: 20px; /* Indentation for child modifiers */
+    font-style: italic;
+    color: #666;
+}
+
+.orderline-price {
+    font-size: 14px;
+}
+
+.orderline-child-price {
+    font-size: 12px;
+    color: #007bff;
+}
+
+
+.orderline.modifier-line {
+    margin-left: 2em;
+    font-size: 90%;
+    opacity: 0.7;
+}
+
+.modifier-label {
+    display: inline-block;
+    margin-right: 0.5em;
+    color: #888;
+}

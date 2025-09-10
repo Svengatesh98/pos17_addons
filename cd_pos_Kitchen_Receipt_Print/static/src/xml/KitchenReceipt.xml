@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates id="template" xml:space="preserve">
+    <t t-name="cd_pos_Kitchen_Receipt_Print.KitchenReceipt" owl="1">
+<!-- 
+        <div class="kitchen-receipt" style="text-align: left; margin: 0; padding: 0;"> -->
+            <div class="pos-receipt" style="text-align: left; margin: 0; padding: 0;">
+                <h3 class="mb-2" style="margin: 0 0 8px 0; padding: 0;">Kitchen Receipt</h3>
+
+                <table class="table table-sm w-100 mb-1" style="border-collapse: collapse; width: 100%; margin: 0; padding: 0;">
+                    <tbody>
+                        <tr>
+                            <th class="text-start" style="text-align: left;">Date</th>
+                            <td class="text-end" style="text-align: right;">
+                                <t t-esc="props.data.date" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="text-start" style="text-align: left;">Order</th>
+                            <td class="text-end" style="text-align: right;">
+                                <t t-esc="props.data.name" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="text-start" style="text-align: left;">Floor</th>
+                            <td class="text-end" style="text-align: right;">
+                                <t t-esc="props.data.floor" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="text-start" style="text-align: left;">Table</th>
+                            <td class="text-end" style="text-align: right;">
+                                <t t-esc="props.data.table" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <hr style="margin: 4px 0;" />
+
+                <table class="table table-sm" style="border-collapse: collapse; width: 100%; padding-left: 0; margin: 0;">
+                    <thead>
+                        <tr>
+                            <th colspan="4" style="border: 1px solid #ccc; text-align: left;">Item</th>
+                            <th style="border: 1px solid #ccc; text-align: center;">Qty</th>
+                            <th style="border: 1px solid #ccc; text-align: left;">Note</th>
+                        </tr>
+                    </thead>
+                    <tbody style="border: 1px solid #ccc; padding: 0; margin: 0;">
+                        <t t-if="props.data and props.data.orderlines">
+                            <t t-foreach="props.data.orderlines" t-as="line" t-key="line.id">
+                                <tr>
+                                    <td colspan="4" style="border: 1px solid #ccc; padding: 2px; text-align: left;">
+                                        <t t-esc="line.name"/><br/>
+                                        <t t-esc="line.arabicName"/>
+                                    </td>
+                                    <td style="border: 1px solid #ccc; padding: 2px; text-align: center;">
+                                        <t t-esc="line.qty"/>
+                                    </td>
+                                    <td style="border: 1px solid #ccc; padding: 2px; text-align: left;">
+                                        <t t-if="line.note">
+                                            <t t-esc="line.note"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        <!-- </div> -->
+    </t>
+</templates>
+
+<!-- <templates id="template" xml:space="preserve">
+    <t t-name="cd_pos_Kitchen_Receipt_Print.KitchenReceipt" owl="1">
+
+        <div class="kitchen-receipt">
+            <div class="pos-receipt">
+                <h3 class="mb-2">Kitchen Receipt</h3>
+                <table class="table table-sm w-100 mb-1">
+                    <tbody>
+                        <tr>
+                            <th class="text-start">Date</th>
+                            <td class="text-end">
+                                <t t-esc="props.data.date" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="text-start">Order</th>
+                            <td class="text-end">
+                                <t t-esc="props.data.name" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="text-start">Floor</th>
+                            <td class="text-end">
+                                <t t-esc="props.data.floor" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="text-start">Table</th>
+                            <td class="text-end">
+                                <t t-esc="props.data.table" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+                <hr/>
+                <table class="table table-sm" style='padding-left:1px;'>
+                    <thead>
+                        <tr>
+                            <th colspan="4" style="border: 1px solid #ccc;">Item</th>
+                            <th style="border: 1px solid #ccc;">Qty</th>
+                            <th style="border: 1px solid #ccc;">Note</th>
+                        </tr>
+                    </thead>
+                    <tbody style="border: 1px solid #ccc; padding: 2px;">
+                        <t t-if="props.data and props.data.orderlines">
+                            <t t-foreach="props.data.orderlines" t-as="line" t-key="line.id">
+                                <tr>
+                                    <td colspan="4" style="border: 1px solid #ccc; padding: 2px;">
+                                        <t t-esc="line.name"/>
+                                        <br/>
+                                        <t t-esc="line.arabicName"/>
+                                    </td>
+                                    <td style="border: 1px solid #ccc; padding: 2px; text-align: center;">
+                                        <t t-esc="line.qty"/>
+                                    </td>
+                                    <td style="border: 1px solid #ccc; padding: 2px;">
+                                        <t t-if="line.note">
+                                            <t t-esc="line.note"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+
+
+</templates> -->
+
+
+
+
+
+<!-- <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                
+                            <t t-if="props.data and props.data.orderlines">
+                                <t t-foreach="props.data.orderlines" t-as="line" t-key="line.id">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.name"/>
+                                            <br/>
+                                            <t t-esc="line.arabicName" />
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="line.qty"/>
+                                        </td>
+                                        <td>
+                                            <t t-if="line.note">
+                                                <t t-esc="line.note"/>
+                                            </t>
+                                            <t t-if="!line.note"></t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        
+                    </tbody>
+                </table> -->
+
+<!-- <ul>
+                <t t-foreach="props.data.orderlines" t-as="line" t-key="line.id">
+                    <li class="mb-1">
+                        <strong>
+                        <t t-esc="line.name"/>
+                            
+                                  x</strong>
+                        <t t-esc="line.qty"/>
+                        <t t-if="line.note">
+                        -                            <em>
+                                <t t-esc="line.note"/>
+                            </em>
+                        </t>
+                        <t t-if="line.status">
+                            <span class="badge bg-info ms-2">
+                                <t t-esc="line.status" />
+                            </span>
+                        </t>
+                    </li>
+                </t>
+            </ul> -->
+<!-- </div>
+        </div>
+    </t>
+
+
+</templates> -->
+<!-- <t t-name="cd_pos_Kitchen_Receipt_Print.KitchenReceipt" owl="1">
+      <div class="pos-receipt">
+        <div class="kitchen-receipt p-3">
+            <h3>Kitchen Receipt</h3>
+            <ul>
+                <t t-foreach="props.data.orderlines" t-as="line" t-key="line.id">
+                    <li>
+                        <strong>
+                            <t t-esc="line.qty"/>
+ x</strong>
+                        <t t-esc="line.name"/>
+                        <t t-if="line.note"> -                            <em>
+                                <t t-esc="line.note"/>
+                            </em>
+                        </t>
+                    </li>
+                </t>
+            </ul>
+        </div>
+        </div>
+    </t> -->
+

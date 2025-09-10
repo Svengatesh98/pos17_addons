@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="cd_pos_restaurant_customize.SaleTypeWidget" owl="1">
+        <div class="modal-dialog">
+            <div class="popup">
+                <p class="title">Select SaleType</p>
+                <div class="sale_type_girdview" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;margin: 10px;">
+                    <t t-foreach='sale_type_list || []' t-as='st' t-key="st.id">
+                        <div class="sale-type-card" t-att-class="{ selected: st.id == sale_order_type_id }" t-att-data-saletype-id='st.id' t-att-data-saletype-name="st.name" t-att-data-saletype-icon_code="st.icon_code" t-att-data-saletype-is_order_number_required="'True' ? st.is_order_number_required : 'False'" t-on-click="selectItem(st.id)">
+                            <div class="sale-type-content">
+                                <div t-if="st.icon_image" class="sale-type-image">
+                                    <img t-att-src="'/web/image/sale.order.type/' + st.id + '/icon_image'" t-att-alt="st.name" />
+                                </div>
+                                <div class="sale-type-name">
+                                    <t t-esc="st.name"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+
+</templates>

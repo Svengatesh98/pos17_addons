@@ -1,0 +1,66 @@
+.sale-type-card.selected {
+    background-color: #673ab7;
+    color: #FFFFFF;
+}
+.pos .modal-dialog .popup{
+    max-height: 70vh;
+    overflow-y: auto;
+}
+.sale-type-image{
+    img {
+        width: 30px !important;
+        height: 30px !important;
+    }
+}
+
+.sale-type-icon{
+    img {
+        width: 24px important;
+        height: 24px !important;
+    }
+}
+.sale-type-image-name {
+    display: flex;
+    align-items: center;
+}
+.select_sale_type {
+    img {
+        width: 30px !important;
+    }
+}
+.sale-type-icon {
+    margin-right: 10px;
+}
+.sale-type-card {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    // height: 100%;
+}
+
+.sale-type-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.sale-type-image {
+    margin-bottom: 10px;
+}
+
+.sale-type-image img {
+    max-width: 100%;
+    max-height: 100%;
+    vertical-align: middle;
+}
+
+.sale-type-name {
+    margin: 0;
+}

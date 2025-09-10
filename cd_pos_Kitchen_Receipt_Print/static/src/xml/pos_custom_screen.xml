@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="custom_pos_screen.KitchenReceiptScreen" owl="1">
+        <div class="receipt-screen screen h-100 bg-100">
+            <div class="screen-content d-flex flex-column h-100">
+                <div class="top-content d-flex align-items-center p-2 border-bottom text-center">
+                    <button class="discard btn btn-lg btn-light" t-on-click="() => this.pos.showScreen('ProductScreen')">
+                        <span class="search-icon">
+                            <i class="fa fa-angle-double-left"/>
+                        </span>
+							Back
+                    </button>
+                </div>
+                <!-- <div class="centered-content mx-auto mt-3 border-start border-end text-center overflow-x-hidden overflow-y-auto">
+                    <div class="button print btn btn-lg btn-primary" t-on-click="click">
+                        <i class="fa fa-print" t-ref="order-print-receipt-button"></i>
+                        <span></span>
+                        <span>Print</span>
+                    </div>
+                    <div class="pos-receipt-container d-flex flex-grow-1 flex-lg-grow-0 user-select-none justify-content-center bg-200 text-center overflow-hidden">
+                        <div class="d-inline-block m-3 p-3 border rounded bg-view text-start overflow-y-auto">
+                            <div t-if="state.kitchenData">
+                                <KitchenReceipt data="state.kitchenData"/>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="centered-content d-grid mx-auto mt-3 border-0 overflow-hidden">
+                    <button class="button print btn btn-lg btn-primary" t-on-click="click">
+                        <i class="fa fa-print ms-2"></i> Print Receipt
+                    </button>
+                    <div class="pos-receipt-container d-flex flex-grow-1 flex-lg-grow-0 user-select-none justify-content-center bg-200 text-center overflow-hidden">
+                        <div class="d-inline-block m-3 p-3 border rounded bg-view text-start overflow-y-auto">
+                            <div t-if="state.kitchenData">
+                                <KitchenReceipt data="state.kitchenData"/>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- <div class="pos-receipt-container text-center">
+                        <div class="d-inline-block m-3 p-3 border rounded bg-view text-start overflow-hidden">
+                            <KitchenReceipt data="{ kitchenData }" />
+                            <div t-if="state.kitchenData">
+                                <KitchenReceipt data="state.kitchenData"/>
+                            </div>
+                        </div>
+                    </div> -->
+
+
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
+<!-- <div class="receipt-screen screen h-100 bg-100">
+            <div class="screen-content d-flex flex-column h-100">
+                <div class="top-content d-flex align-items-center p-2 border-bottom text-center">
+                    <div class="top-content-center flex-grow-1">
+                        <h2 class="mb-0 text-start">Bill Printing</h2>
+                    </div>
+                    <button class="button next highlight btn btn-lg btn-outline-primary" t-on-click="confirm">
+                        <span>Ok</span>
+                        <i class="fa fa-angle-double-right ms-2"></i>
+                    </button>
+                </div>
+                <div class="centered-content mx-auto mt-3 border-start border-end text-center overflow-x-hidden overflow-y-auto">
+                    <div class="button print btn btn-lg btn-primary" t-on-click="printReceipt">
+                        <i class="fa fa-print" t-ref="order-print-receipt-button"></i>
+                        <span> </span>
+                        <span>Print</span>
+                    </div>
+                    <div class="pos-receipt-container text-center">
+                        <div class="d-inline-block m-3 p-3 border rounded bg-view text-start overflow-hidden">
+                            <OrderReceipt data="{...pos.get_order().export_for_printing(), isBill: isBill}" formatCurrency="env.utils.formatCurrency" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->

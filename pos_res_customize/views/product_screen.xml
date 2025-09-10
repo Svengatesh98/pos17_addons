@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="assets" inherit_id="point_of_sale.assets">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/pos_customize_kanak/static/src/js/floor_screen_patch.js"/>
+            <link rel="stylesheet" href="/pos_customize_kanak/static/src/css/session_start_dialog.css"/>
+        </xpath>
+    </template>
+</odoo>
+
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="custom_pos_popup.ProductScreen-ControlButtons" t-inherit="point_of_sale.ProductScreen-ControlButtons" t-inherit-mode="extension" owl="1">
+        <xpath expr="//ControlButton" position="after">
+            <ControlButton class="select_sale_type" t-on-click="() => this.openSaleTypePopup()">
+                Select Sale Type
+            </ControlButton>
+        </xpath>
+    </t>
+</templates> -->
