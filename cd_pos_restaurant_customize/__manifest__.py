@@ -46,6 +46,8 @@ Customer Select validation
             ##################################################################
 
 
+            "cd_pos_restaurant_customize/static/src/js/customerButton.js",
+            "cd_pos_restaurant_customize/static/src/js/actionwidget.js",
             "cd_pos_restaurant_customize/static/src/js/backbutton.js",
             "cd_pos_restaurant_customize/static/src/js/navbar.js",
             "cd_pos_restaurant_customize/static/src/js/order.js",
